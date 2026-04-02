@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Adnan Basha — strategy, product, and ML." />
+    <title>Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a class="logo" href="#top">Adnan <span>Basha</span></a>
+        <nav aria-label="Primary">
+          <ul class="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#works">Works</a></li>
+            <li><a href="#leadership">Leadership</a></li>
+            <li><a href="#skills">Skills</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-label="Introduction">
+        <div id="hero-content"></div>
+      </section>
+
+      <section class="section" id="about" aria-labelledby="about-heading">
+        <div class="section__inner">
+          <div class="section-edit-row edit-only">
+            <button type="button" class="btn btn--ghost btn--small" id="btn-edit-profile">Edit header &amp; contact</button>
+            <button type="button" class="btn btn--ghost btn--small" id="btn-edit-about">Edit about text</button>
+          </div>
+          <p class="section__label">01 — About</p>
+          <h2 class="section__title" id="about-heading">Background</h2>
+          <div id="about-content"></div>
+        </div>
+      </section>
+
+      <section class="section" id="experience">
+        <div class="section__inner">
+          <div class="section-edit-row edit-only">
+            <button type="button" class="btn btn--primary btn--small" id="btn-add-experience">+ Add experience</button>
+          </div>
+          <p class="section__label">02 — Experience</p>
+          <h2 class="section__title">Selected experience</h2>
+          <div class="card-grid card-grid--2" id="experience-grid"></div>
+        </div>
+      </section>
+
+      <section class="section" id="works">
+        <div class="section__inner">
+          <div class="section-edit-row edit-only">
+            <button type="button" class="btn btn--primary btn--small" id="btn-add-work">+ Add published work</button>
+          </div>
+          <p class="section__label">03 — Published work</p>
+          <h2 class="section__title">Projects &amp; publications</h2>
+          <div class="card-grid card-grid--2" id="works-grid"></div>
+        </div>
+      </section>
+
+      <section class="section" id="leadership">
+        <div class="section__inner">
+          <div class="section-edit-row edit-only">
+            <button type="button" class="btn btn--primary btn--small" id="btn-add-leadership">+ Add leadership</button>
+          </div>
+          <p class="section__label">04 — Leadership</p>
+          <h2 class="section__title">Leadership</h2>
+          <div class="card-grid card-grid--2" id="leadership-grid"></div>
+        </div>
+      </section>
+
+      <section class="section" id="skills">
+        <div class="section__inner">
+          <div class="section-edit-row edit-only">
+            <button type="button" class="btn btn--ghost btn--small" id="btn-edit-skills">Edit skills</button>
+          </div>
+          <p class="section__label">05 — Skills</p>
+          <h2 class="section__title">Toolkit</h2>
+          <div class="skill-pills" id="skills-pills"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="site-footer__inner">
+        <p id="footer-copy"></p>
+        <p>Built for clarity — update anytime in Owner mode.</p>
+      </div>
+    </footer>
+
+    <button type="button" class="owner-trigger" id="owner-trigger" aria-label="Owner edit mode">Owner</button>
+
+    <div class="edit-bar" id="edit-bar" role="toolbar" aria-label="Edit tools">
+      <button type="button" class="btn btn--ghost btn--small" id="btn-exit-edit">Exit editing</button>
+      <button type="button" class="btn btn--ghost btn--small" id="btn-export">Download backup (JSON)</button>
+      <button type="button" class="btn btn--ghost btn--small" id="btn-import">Import backup</button>
+      <button type="button" class="btn btn--danger btn--small" id="btn-reset-local">Reset to site defaults</button>
+    </div>
+    <input type="file" id="import-file" class="hidden-file" accept="application/json,.json" aria-hidden="true" />
+
+    <!-- Login -->
+    <div class="modal-backdrop" id="modal-login" role="dialog" aria-modal="true" aria-labelledby="login-title">
+      <div class="modal">
+        <div class="modal__head">
+          <h3 id="login-title">Owner access</h3>
+          <button type="button" class="modal-close" data-close-modal="modal-login" aria-label="Close">×</button>
+        </div>
+        <form class="modal__body" id="login-form">
+          <p class="form-hint">Enter the portfolio password to turn on editing. Your changes save in this browser until you export or reset.</p>
+          <div class="form-group">
+            <label for="login-password">Password</label>
+            <input type="password" id="login-password" autocomplete="current-password" required />
+          </div>
+          <p class="form-error" id="login-error" role="alert"></p>
+        </form>
+        <div class="modal__foot">
+          <button type="button" class="btn btn--ghost" data-close-modal="modal-login">Cancel</button>
+          <button type="submit" form="login-form" class="btn btn--primary">Unlock editing</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- About -->
+    <div class="modal-backdrop" id="modal-about" role="dialog" aria-modal="true">
+      <div class="modal modal--wide">
+        <div class="modal__head">
+          <h3>Edit about</h3>
+          <button type="button" class="modal-close" data-close-modal="modal-about" aria-label="Close">×</button>
+        </div>
+        <div class="modal__body">
+          <div class="form-group">
+            <label for="about-body-input">About text</label>
+            <textarea id="about-body-input" rows="10"></textarea>
+            <p class="form-hint">Plain text. Line breaks are preserved on the page.</p>
+          </div>
+        </div>
+        <div class="modal__foot">
+          <button type="button" class="btn btn--ghost" data-close-modal="modal-about">Cancel</button>
+          <button type="button" class="btn btn--primary" id="save-about">Save</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Profile -->
+    <div class="modal-backdrop" id="modal-profile" role="dialog" aria-modal="true">
+      <div class="modal modal--wide">
+        <div class="modal__head">
+          <h3>Header &amp; contact</h3>
+          <button type="button" class="modal-close" data-close-modal="modal-profile" aria-label="Close">×</button>
+        </div>
+        <div class="modal__body">
+          <div class="form-group">
+            <label for="pf-name">Name</label>
+            <input type="text" id="pf-name" />
+          </div>
+          <div class="form-group">
+            <label for="pf-title">Title (under name)</label>
+            <input type="text" id="pf-title" />
+          </div>
+          <div class="form-group">
+            <label for="pf-tagline">Tagline</label>
+            <textarea id="pf-tagline" rows="3"></textarea>
+          </div>
+          <div class="form-group">
+            <label for="pf-edu">Education line (hero eyebrow)</label>
+            <input type="text" id="pf-edu" />
+          </div>
+          <div class="form-group">
+            <label for="pf-email">Email</label>
+            <input type="email" id="pf-email" />
+          </div>
+          <div class="form-group">
+            <label for="pf-phone">Phone</label>
+            <input type="text" id="pf-phone" />
+          </div>
+          <div class="form-group">
+            <label for="pf-linkedin">LinkedIn URL</label>
+            <input type="url" id="pf-linkedin" />
+          </div>
+          <div class="form-group">
+            <label for="pf-location">Location</label>
+            <input type="text" id="pf-location" />
+          </div>
+        </div>
+        <div class="modal__foot">
+          <button type="button" class="btn btn--ghost" data-close-modal="modal-profile">Cancel</button>
+          <button type="button" class="btn btn--primary" id="save-profile">Save</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Experience -->
+    <div class="modal-backdrop" id="modal-experience" role="dialog" aria-modal="true">
+      <div class="modal modal--wide">
+        <div class="modal__head">
+          <h3>Experience card</h3>
+          <button type="button" class="modal-close" data-close-modal="modal-experience" aria-label="Close">×</button>
+        </div>
+        <div class="modal__body">
+          <input type="hidden" id="exp-id" />
+          <div class="form-group">
+            <label for="exp-company">Company</label>
+            <input type="text" id="exp-company" />
+          </div>
+          <div class="form-group">
+            <label for="exp-role">Role</label>
+            <input type="text" id="exp-role" />
+          </div>
+          <div class="form-group">
+            <label for="exp-location">Location</label>
+            <input type="text" id="exp-location" />
+          </div>
+          <div class="form-group">
+            <label for="exp-start">Start</label>
+            <input type="text" id="exp-start" placeholder="May 2025" />
+          </div>
+          <div class="form-group">
+            <label for="exp-end">End</label>
+            <input type="text" id="exp-end" placeholder="Sep 2025" />
+          </div>
+          <div class="form-group">
+            <label for="exp-bullets">Bullet points (one per line)</label>
+            <textarea id="exp-bullets" rows="8"></textarea>
+          </div>
+        </div>
+        <div class="modal__foot">
+          <button type="button" class="btn btn--danger btn--small" id="delete-experience">Delete card</button>
+          <span style="flex: 1"></span>
+          <button type="button" class="btn btn--ghost" data-close-modal="modal-experience">Cancel</button>
+          <button type="button" class="btn btn--primary" id="save-experience">Save</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Work -->
+    <div class="modal-backdrop" id="modal-work" role="dialog" aria-modal="true">
+      <div class="modal modal--wide">
+        <div class="modal__head">
+          <h3>Published work</h3>
+          <button type="button" class="modal-close" data-close-modal="modal-work" aria-label="Close">×</button>
+        </div>
+        <div class="modal__body">
+          <input type="hidden" id="work-id" />
+          <div class="form-group">
+            <label for="work-title">Title</label>
+            <input type="text" id="work-title" />
+          </div>
+          <div class="form-group">
+            <label for="work-subtitle">Subtitle</label>
+            <input type="text" id="work-subtitle" />
+          </div>
+          <div class="form-group">
+            <label for="work-context">Context (location · dates)</label>
+            <input type="text" id="work-context" />
+          </div>
+          <div class="form-group">
+            <label for="work-link-url">Link URL (optional)</label>
+            <input type="url" id="work-link-url" />
+          </div>
+          <div class="form-group">
+            <label for="work-link-label">Link label (optional)</label>
+            <input type="text" id="work-link-label" placeholder="Read paper" />
+          </div>
+          <div class="form-group">
+            <label for="work-bullets">Bullet points (one per line)</label>
+            <textarea id="work-bullets" rows="8"></textarea>
+          </div>
+        </div>
+        <div class="modal__foot">
+          <button type="button" class="btn btn--danger btn--small" id="delete-work">Delete</button>
+          <span style="flex: 1"></span>
+          <button type="button" class="btn btn--ghost" data-close-modal="modal-work">Cancel</button>
+          <button type="button" class="btn btn--primary" id="save-work">Save</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Leadership -->
+    <div class="modal-backdrop" id="modal-leadership" role="dialog" aria-modal="true">
+      <div class="modal modal--wide">
+        <div class="modal__head">
+          <h3>Leadership entry</h3>
+          <button type="button" class="modal-close" data-close-modal="modal-leadership" aria-label="Close">×</button>
+        </div>
+        <div class="modal__body">
+          <input type="hidden" id="lead-id" />
+          <div class="form-group">
+            <label for="lead-org">Organization</label>
+            <input type="text" id="lead-org" />
+          </div>
+          <div class="form-group">
+            <label for="lead-role">Role</label>
+            <input type="text" id="lead-role" />
+          </div>
+          <div class="form-group">
+            <label for="lead-location">Location</label>
+            <input type="text" id="lead-location" />
+          </div>
+          <div class="form-group">
+            <label for="lead-start">Start</label>
+            <input type="text" id="lead-start" />
+          </div>
+          <div class="form-group">
+            <label for="lead-end">End</label>
+            <input type="text" id="lead-end" />
+          </div>
+          <div class="form-group">
+            <label for="lead-bullets">Bullet points (one per line)</label>
+            <textarea id="lead-bullets" rows="6"></textarea>
+          </div>
+        </div>
+        <div class="modal__foot">
+          <button type="button" class="btn btn--danger btn--small" id="delete-leadership">Delete</button>
+          <span style="flex: 1"></span>
+          <button type="button" class="btn btn--ghost" data-close-modal="modal-leadership">Cancel</button>
+          <button type="button" class="btn btn--primary" id="save-leadership">Save</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Skills -->
+    <div class="modal-backdrop" id="modal-skills" role="dialog" aria-modal="true">
+      <div class="modal modal--wide">
+        <div class="modal__head">
+          <h3>Skills</h3>
+          <button type="button" class="modal-close" data-close-modal="modal-skills" aria-label="Close">×</button>
+        </div>
+        <div class="modal__body">
+          <div class="form-group">
+            <label for="skills-input">Skills</label>
+            <textarea id="skills-input" rows="6"></textarea>
+            <p class="form-hint">Separate with commas or new lines.</p>
+          </div>
+        </div>
+        <div class="modal__foot">
+          <button type="button" class="btn btn--ghost" data-close-modal="modal-skills">Cancel</button>
+          <button type="button" class="btn btn--primary" id="save-skills">Save</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="js/storage.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/edit.js"></script>
+  </body>
+</html>

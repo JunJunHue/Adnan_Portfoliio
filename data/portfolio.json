@@ -1,0 +1,96 @@
+{
+  "meta": {
+    "version": 1,
+    "siteTitle": "Adnan Basha — Portfolio"
+  },
+  "profile": {
+    "name": "Adnan Basha",
+    "title": "Strategy, Product & ML",
+    "tagline": "Building bridges between research, product, and execution — from AgTech strategy to EEG/ML pipelines and applied AI systems.",
+    "email": "adnan.t.basha@gmail.com",
+    "phone": "646-392-2726",
+    "linkedinUrl": "https://www.linkedin.com/in/adnan-basha-210951274",
+    "location": "New York, NY",
+    "educationLine": "B.S. Computer Science, NYU · GPA 3.5 · Expected May 2028"
+  },
+  "about": {
+    "headline": "About",
+    "body": "I'm a computer science student at NYU focused on technical product, data-intensive systems, and machine learning applied to real-world problems. I've shipped user-facing analytics, led national-level research on EEG-based dementia detection, and built end-to-end AI pipelines from signal processing to explainability. I'm drawn to ambiguous problems where strategy, modeling, and crisp communication have to land together."
+  },
+  "experiences": [
+    {
+      "id": "exp-vwc",
+      "company": "Vibrant Work Consulting",
+      "role": "Strategy & Technical Product Intern",
+      "location": "Riyadh, Central Province",
+      "start": "May 2025",
+      "end": "Sep 2025",
+      "bullets": [
+        "Competitive benchmarking across 15+ AgTech and IoT platforms; defined 10+ KPIs to inform roadmap prioritization.",
+        "Built ROI and unit-economics models across 3+ pricing and adoption scenarios for client savings and revenue expansion.",
+        "Shipped 2+ user-facing analytics features (React + Python REST APIs) with real-time dashboards.",
+        "Synthesized financial, technical, and market data into executive-ready reports for C-suite stakeholders."
+      ]
+    },
+    {
+      "id": "exp-kaust",
+      "company": "King Abdullah University of Science and Technology (KAUST)",
+      "role": "Lead Research Intern",
+      "location": "Thuwal, Makkah Province",
+      "start": "Sep 2024",
+      "end": "Jan 2025",
+      "bullets": [
+        "Led EEG-based dementia detection research; National Research Competition finalist (top 0.8% of 23,000+), presented to 10+ judges and faculty.",
+        "Processed 1,000+ minutes of EEG time-series (60+ patients, 20M+ points); spectral (FFT) and coherence features for ML.",
+        "Stacked model (Random Forest + XGBoost + SNN) with CV: +15% accuracy, −23% variance.",
+        "PCA for feature compression: −20% training time, +15% inference speed; built explainability visuals for adoption."
+      ]
+    }
+  ],
+  "publishedWorks": [
+    {
+      "id": "work-privateye",
+      "title": "Privateye",
+      "subtitle": "Video redaction privacy pipeline — NVIDIA × Dell AI Hackathon",
+      "context": "New York, NY · Dec 2025 – Jan 2026",
+      "bullets": [
+        "Local privacy redaction on NVIDIA GB10 / DGX Spark & Dell Pro Max; 90+ minutes processed, batch + streaming.",
+        "Multi-stage CV (YOLO, OpenCV); FastAPI REST; async jobs via Redis workers.",
+        "LangGraph agent workflow for configuration, QA, retries, and structured run reports."
+      ],
+      "linkUrl": "",
+      "linkLabel": ""
+    }
+  ],
+  "leadership": [
+    {
+      "id": "lead-jkis",
+      "organization": "Jeddah Knowledge International School",
+      "role": "President, Student Council",
+      "location": "Jeddah, Makkah Province",
+      "start": "Jul 2024",
+      "end": "Jan 2025",
+      "bullets": [
+        "Led fundraising raising $90,000+ for charities and events with 4,000+ attendees; owned budgeting, sponsorships, and cross-team execution."
+      ]
+    }
+  ],
+  "skills": [
+    "Python",
+    "SQL",
+    "JavaScript",
+    "React",
+    "REST APIs",
+    "FastAPI",
+    "Redis",
+    "Git",
+    "Data analysis & visualization",
+    "Time-series & signal processing",
+    "ML (scikit-learn, PyTorch, TensorFlow)",
+    "PCA",
+    "NumPy",
+    "Pandas",
+    "Excel",
+    "Business analysis"
+  ]
+}
